@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "@fontsource-variable/reem-kufi";
+@import "@fontsource-variable/readex-pro";
+
+/*
+ * Palette from ninth-century Basra pottery: cobalt and copper green on white tin glaze.
+ * Red is used once, for the pin that marks where he is on the map.
+ */
+:root {
+  color-scheme: light;
+  --glaze: #f1f5f6;
+  --tint: #dfe8f5;
+  --ink: #0f1f4b;
+  --ink-soft: #47557f;
+  --cobalt: #1c45b8;
+  --panel: #1c45b8;
+  --panel-soft: #d5e0fb;
+  --copper: #14745a;
+  --on-copper: #ffffff;
+  --rule: #b9c6df;
+  --pin: #d43d1f;
+  /* Kufic is hard to read small, so small Arabic headings use the body face. */
+  --label-face: "Reem Kufi Variable", "Readex Pro Variable", sans-serif;
+}
+
+[dir="rtl"] {
+  --label-face: "Readex Pro Variable", system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --glaze: #0b1538;
+  --tint: #15234f;
+  --ink: #e9eff8;
+  --ink-soft: #adb9da;
+  --cobalt: #8aa9ff;
+  --panel: #2349b9;
+  --panel-soft: #d5e0fb;
+  --copper: #5fcfab;
+  --on-copper: #08251c;
+  --rule: #33447a;
+  --pin: #ff7f5f;
+}
+
+@theme inline {
+  --font-display: "Reem Kufi Variable", "Readex Pro Variable", sans-serif;
+  --font-label: var(--label-face);
+  --font-body: "Readex Pro Variable", system-ui, sans-serif;
+  --color-glaze: var(--glaze);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-cobalt: var(--cobalt);
+  --color-panel: var(--panel);
+  --color-panel-soft: var(--panel-soft);
+  --color-copper: var(--copper);
+  --color-on-copper: var(--on-copper);
+  --color-rule: var(--rule);
+  --color-pin: var(--pin);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    background: var(--glaze);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 350;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  /* Reem Kufi sets its Latin words very close together. */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display,
+  .font-label {
+    word-spacing: 0.16em;
+  }
+
+  .font-body,
+  [dir="rtl"] .font-label {
+    word-spacing: normal;
+  }
+
+  button,
+  summary,
+  label {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* The road runs down the list as two parallel lines, the same way it's drawn on the map. */
+@layer components {
+  .road {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .road::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inline-size: 11px;
+    border-inline: 3px solid var(--cobalt);
+    background: var(--glaze);
+  }
+
+  .road[data-done="true"]::before {
+    background: var(--copper);
+  }
+
+  .road[data-edge="start"]::before {
+    inset-block-start: 1.25rem;
+  }
+
+  .road[data-edge="end"]::before {
+    inset-block-end: auto;
+    block-size: 2.5rem;
+  }
+
+  .on-panel :focus-visible {
+    outline-color: #ffffff;
+  }
+}

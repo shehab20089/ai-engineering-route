@@ -1,0 +1,95 @@
+{
+  "header": {
+    "title": "Shehab's road to AI engineering",
+    "switchLanguage": "عربي",
+    "dark": "Dark",
+    "light": "Light",
+    "useDark": "Use the dark theme",
+    "useLight": "Use the light theme"
+  },
+  "next": {
+    "heading": "Next up",
+    "inStage": "Stage {{number}}: {{title}}",
+    "openCourse": "Open the course",
+    "openReading": "Open the page",
+    "goToBuild": "See what to build",
+    "markDone": "Mark as done",
+    "thisWeek": "This week",
+    "partOf": "{{part}} of {{whole}}",
+    "arrivedTitle": "You've arrived",
+    "arrivedBody": "Every step is done. Your notes and links are still below, and a backup keeps them safe."
+  },
+  "pace": {
+    "label": "Hours a week",
+    "less": "One hour less a week",
+    "more": "One hour more a week",
+    "arrive": "At this pace you finish around {{date}}",
+    "progress": "{{done}} of {{total}} steps done, {{time}} to go"
+  },
+  "map": {
+    "label": "Map of the route: {{done}} of {{total}} steps done",
+    "goToStage": "Go to stage {{number}}: {{title}}",
+    "caption": "The longer the stretch of road, the longer the work. Big circles are builds.",
+    "you": "You"
+  },
+  "list": {
+    "heading": "The route",
+    "search": "Search steps and lessons",
+    "all": "Everything",
+    "course": "Courses",
+    "reading": "Reading",
+    "build": "Builds",
+    "hideDone": "Hide finished steps",
+    "empty": "Nothing matches.",
+    "showAll": "Show everything",
+    "stageDone": "Finished",
+    "stageProgress": "{{done}} of {{total}} done, {{time}}"
+  },
+  "step": {
+    "kindCourse": "Course",
+    "kindReading": "Reading",
+    "kindBuild": "Build",
+    "tick": "Mark “{{title}}” as done",
+    "untick": "Mark “{{title}}” as not done",
+    "openCourse": "Open course",
+    "openReading": "Open page",
+    "someLessons": "{{taken}} of {{total}} lessons",
+    "allLessons": "All {{total}} lessons",
+    "take": "Take",
+    "skip": "Skip",
+    "doneWhen": "Done when",
+    "addNote": "Add a note",
+    "note": "Note",
+    "notePlaceholder": "What you learned, or what to come back to",
+    "link": "Link to the repo or demo",
+    "details": "Show details",
+    "leaveOff": "Take it off the route"
+  },
+  "leftOff": {
+    "heading": "Left off your route",
+    "body": "You've covered these already. If one looks useful, add it.",
+    "add": "Add to the route",
+    "added": "On the route"
+  },
+  "later": {
+    "heading": "If you need it later"
+  },
+  "data": {
+    "heading": "Your progress",
+    "body": "Progress and notes are saved in this browser only. Download a backup to move them to another device.",
+    "download": "Download a backup",
+    "upload": "Load a backup",
+    "clear": "Clear progress",
+    "badFile": "That file isn't a backup from this site. Pick the .json file you downloaded here."
+  },
+  "undo": {
+    "done": "Marked as done",
+    "cleared": "Progress cleared",
+    "restoredBackup": "Backup loaded",
+    "action": "Undo",
+    "dismiss": "Dismiss"
+  },
+  "footer": {
+    "about": "Lessons and course times were checked on Claude Academy in December 2026. Part-courses are timed by lesson count, and reading and build times are limits to aim for. The courses teach in Python, and the builds are in TypeScript."
+  }
+}
