@@ -353,10 +353,10 @@ export const STAGES: Stage[] = [
         title: { en: "MCP TypeScript SDK", ar: "حزمة MCP للغة TypeScript" },
         minutes: 45,
         why: {
-          en: "Read the server and authorization guides. There are v1 and v2 docs, so check which one your client supports first.",
-          ar: "اقرأ دليلي الخادم والتفويض. للتوثيق إصداران، v1 وv2، فتأكد أولًا أيهما يدعمه العميل الذي تستخدمه.",
+          en: "Read the server and authorization guides for v2, the current release. Where a course disagrees with these docs, follow the docs.",
+          ar: "اقرأ دليلي الخادم والتفويض للإصدار الثاني v2، وهو الإصدار الحالي. وإن اختلفت دورة مع هذا التوثيق فاتبع التوثيق.",
         },
-        url: "https://ts.sdk.modelcontextprotocol.io/",
+        url: "https://ts.sdk.modelcontextprotocol.io/v2/",
       },
       {
         id: "mcp-apps",
