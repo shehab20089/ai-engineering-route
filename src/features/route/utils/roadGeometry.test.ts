@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { COMPACT_ROAD, pointOnRoad, roadLength, WIDE_ROAD } from "./roadGeometry";
+import { COMPACT_ROAD, labelPlace, pointOnRoad, roadLength, WIDE_ROAD } from "./roadGeometry";
 
 describe.each([
   ["wide", WIDE_ROAD],
@@ -38,5 +38,18 @@ describe.each([
     const rtl = pointOnRoad(layout, 0.37, true);
     expect(rtl.x).toBeCloseTo(layout.width - ltr.x);
     expect(rtl.y).toBeCloseTo(ltr.y);
+  });
+
+  it("never puts a town's name on a lane", () => {
+    const reach = layout === WIDE_ROAD ? 17 : 14;
+    for (let i = 0; i <= 200; i += 1) {
+      const { y } = labelPlace(pointOnRoad(layout, i / 200, false), reach, layout);
+      for (let lane = 0; lane < layout.lanes; lane += 1) {
+        const laneY = layout.startY + lane * 2 * layout.turnRadius;
+        // Letters reach about 13 above the baseline and 5 below; the road is 6.5 either side of its middle.
+        const isClear = y - 13 > laneY + 6.5 || y + 5 < laneY - 6.5;
+        expect(isClear, `point ${i}, lane ${lane}`).toBe(true);
+      }
+    }
   });
 });

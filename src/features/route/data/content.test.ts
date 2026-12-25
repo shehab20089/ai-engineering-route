@@ -56,3 +56,10 @@ describe("translations", () => {
     }
   });
 });
+
+describe("left-off courses", () => {
+  it("are never on the route by default", () => {
+    const onRoute = new Set(steps.map((step) => step.id));
+    for (const { step } of SKIPPED_COURSES) expect(onRoute.has(step.id), step.id).toBe(false);
+  });
+});

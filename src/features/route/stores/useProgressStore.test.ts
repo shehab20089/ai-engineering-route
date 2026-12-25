@@ -28,10 +28,10 @@ describe("useProgressStore", () => {
   });
 
   it("adds a course once and takes it off again", () => {
-    store().addBack("cc-101");
-    store().addBack("cc-101");
-    expect(store().restored).toEqual(["cc-101"]);
-    store().leaveOff("cc-101");
+    store().addBack("mcp-intro");
+    store().addBack("mcp-intro");
+    expect(store().restored).toEqual(["mcp-intro"]);
+    store().leaveOff("mcp-intro");
     expect(store().restored).toEqual([]);
   });
 

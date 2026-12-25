@@ -1,8 +1,16 @@
 import { useLanguage } from "@/hooks/useLanguage";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
-import { sumMinutes, type PlannedStep } from "../utils/plan";
-import { COMPACT_ROAD, pointOnRoad, roadLength, roadPath, WIDE_ROAD } from "../utils/roadGeometry";
+import type { Step } from "../types";
+import type { PlannedStep } from "../utils/plan";
+import {
+  COMPACT_ROAD,
+  labelPlace,
+  pointOnRoad,
+  roadLength,
+  roadPath,
+  WIDE_ROAD,
+} from "../utils/roadGeometry";
 import { RoundCity } from "./RoundCity";
 
 type RoadMapProps = {
@@ -25,18 +33,22 @@ export function RoadMap({ planned, done, next, totalMinutes, doneCount }: RoadMa
   const at = (minutes: number) => pointOnRoad(layout, minutes / totalMinutes, isRtl);
 
   const townRadius = isWide ? 17 : 14;
+  const dotRadius = isWide ? 5.5 : 4.5;
   const stageIds = [...new Set(planned.map(({ stage }) => stage.id))];
   const lastId = planned.at(-1)?.step.id;
   const end = at(totalMinutes);
   const city = { x: end.x + (isRtl ? -1 : 1) * layout.cityRadius, y: end.y };
 
-  // A short first step would sit under the town before it, so dots keep a little clear road.
-  const clearance = ((townRadius + 9) / roadLength(layout)) * totalMinutes;
-  const dotAt = ({ step, stage, start }: PlannedStep) => {
-    const stageStart = start - sumMinutes(stage.steps.slice(0, stage.steps.indexOf(step)));
+  // Short steps would pile up on each other or under the town before them, so dots keep some clear road.
+  const toMinutes = (length: number) => (length / roadLength(layout)) * totalMinutes;
+  const dots = planned.reduce<{ step: Step; at: number }[]>((placed, { step, start }) => {
+    const before = placed.at(-1);
+    const from = before
+      ? before.at + toMinutes(before.step.kind === "build" ? townRadius + 9 : dotRadius * 2 + 4)
+      : 0;
     const end = start + step.minutes;
-    return at(stageStart > 0 ? Math.max(end, stageStart + clearance) : end);
-  };
+    return [...placed, { step, at: step.kind === "build" ? end : Math.max(end, from) }];
+  }, []);
 
   const pin = next ? at(next.start) : null;
   const pinIsOnTown = next ? next.start > 0 && next.stage.steps[0]?.id === next.step.id : false;
@@ -66,16 +78,15 @@ export function RoadMap({ planned, done, next, totalMinutes, doneCount }: RoadMa
           ) : null,
         )}
 
-        {planned.map((plannedStep) => {
-          const { step } = plannedStep;
+        {dots.map(({ step, at: minutes }) => {
           if (step.kind === "build") return null;
-          const point = dotAt(plannedStep);
+          const point = at(minutes);
           return (
             <circle
               key={step.id}
               cx={point.x}
               cy={point.y}
-              r={isWide ? 5.5 : 4.5}
+              r={dotRadius}
               strokeWidth="3"
               className={done[step.id] ? "fill-copper stroke-copper" : "fill-glaze stroke-cobalt"}
             />
@@ -88,14 +99,9 @@ export function RoadMap({ planned, done, next, totalMinutes, doneCount }: RoadMa
           if (step.kind !== "build") return null;
           const number = stageIds.indexOf(stage.id) + 1;
           const isCity = step.id === lastId;
-          const point = isCity ? { ...city, turn: null } : at(start + step.minutes);
+          const point = isCity ? { ...city, turn: null, turnDepth: 0 } : at(start + step.minutes);
           const reach = isCity ? layout.cityRadius : townRadius;
-          const label =
-            point.turn === "right"
-              ? { x: point.x - reach - 9, y: point.y + 6, anchor: "end" as const }
-              : point.turn === "left"
-                ? { x: point.x + reach + 9, y: point.y + 6, anchor: "start" as const }
-                : { x: point.x, y: point.y + reach + (isWide ? 22 : 18), anchor: "middle" as const };
+          const label = labelPlace(point, reach, layout);
           return (
             <a
               key={step.id}

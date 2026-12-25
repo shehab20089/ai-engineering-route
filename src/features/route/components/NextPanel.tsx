@@ -105,11 +105,11 @@ export function NextPanel({ next, stageNumber, week, hoursPerWeek, arrival }: Ne
         </div>
         <ol className="flex flex-col gap-2">
           {week.map((item) => (
-            <li key={item.step.id} className="flex items-baseline justify-between gap-4">
+            <li key={item.step.id} className="flex flex-wrap items-baseline justify-between gap-x-4">
               <a href={`#step-${item.step.id}`} className="hover:underline">
                 {pick(item.step.title)}
               </a>
-              <span className="shrink-0 text-sm text-panel-soft">
+              <span className="text-sm text-panel-soft">
                 {item.isPartial
                   ? t("next.partOf", {
                       part: formatMinutes(item.minutes),

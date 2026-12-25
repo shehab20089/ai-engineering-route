@@ -19,7 +19,9 @@ describe("withRestored", () => {
   it("adds a skipped course to the start of its own stage only", () => {
     const stages = withRestored(STAGES, ["mcp-intro"]);
     expect(stages.find((stage) => stage.id === "mcp")?.steps[0]?.id).toBe("mcp-intro");
-    expect(stages.find((stage) => stage.id === "api")?.steps).toHaveLength(STAGES[0]!.steps.length);
+    expect(stages.filter((stage) => stage.id !== "mcp")).toEqual(
+      STAGES.filter((stage) => stage.id !== "mcp"),
+    );
   });
 
   it("ignores ids it doesn't know", () => {

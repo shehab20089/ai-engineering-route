@@ -1,6 +1,7 @@
 import { SearchIcon } from "@/components/icons";
 import { useLanguage } from "@/hooks/useLanguage";
 
+import { SKIPPED_COURSES } from "../data/leftOff";
 import { useRouteFilters } from "../hooks/useRouteFilters";
 import { useProgressStore } from "../stores/useProgressStore";
 import type { KindFilter, Stage } from "../types";
@@ -119,7 +120,10 @@ export function RouteList({ stages, done }: { stages: Stage[]; done: DoneMap }) 
                       key={step.id}
                       step={step}
                       isLastOnRoute={step.id === lastStepId}
-                      isRestored={restored.includes(step.id)}
+                      isRestored={
+                        restored.includes(step.id) &&
+                        SKIPPED_COURSES.some((course) => course.step.id === step.id)
+                      }
                     />
                   ))}
                 </ol>

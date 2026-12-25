@@ -1,10 +1,10 @@
 # Shehab's road to AI engineering
 
-My own route from full-stack to AI engineering: six stages, each ending in something I build in TypeScript.
+My own route from full-stack to AI engineering: seven stages, each ending in something I build in TypeScript.
 
 **Live site:** https://shehab20089.github.io/ai-engineering-route/
 
-- Every course lists which lessons to take and which to skip, checked against [Claude Academy](https://academy.claude.com/courses) in December 2026
+- Courses list which lessons to take, and which to skip, checked against [Claude Academy](https://academy.claude.com/courses) in December 2026
 - The site picks the next step, plans the week from the hours I have, and estimates the finish date
 - Search, filters, notes, repo links and "done when" checklists
 - Courses I've already covered are left off, and can be added back

@@ -13,7 +13,10 @@ export type RoadLayout = {
 export type RoadPoint = {
   x: number;
   y: number;
-  /** Which side of the map a turn is on, or null on a straight lane. */ turn: "left" | "right" | null;
+  /** Which side of the map a turn is on, or null on a straight lane. */
+  turn: "left" | "right" | null;
+  /** How far down a turn the point is, from the lane above (0) to the lane below (1). */
+  turnDepth: number;
 };
 
 export const WIDE_ROAD: RoadLayout = {
@@ -81,7 +84,7 @@ export function pointOnRoad(layout: RoadLayout, fraction: number, isRtl: boolean
     const isLast = lane === layout.lanes - 1;
     if (distance <= length || isLast) {
       const x = goesForward ? startX + distance : startX + laneLength - distance;
-      return { x: mirror(x), y, turn: null };
+      return { x: mirror(x), y, turn: null, turnDepth: 0 };
     }
     distance -= length;
     if (distance <= turnLength(layout)) {
@@ -89,9 +92,29 @@ export function pointOnRoad(layout: RoadLayout, fraction: number, isRtl: boolean
       const centerX = goesForward ? startX + laneLength : startX;
       const x = goesForward ? centerX + r * Math.sin(angle) : centerX - r * Math.sin(angle);
       const isOnRight = goesForward !== isRtl;
-      return { x: mirror(x), y: y + r - r * Math.cos(angle), turn: isOnRight ? "right" : "left" };
+      const turnDepth = (1 - Math.cos(angle)) / 2;
+      return { x: mirror(x), y: y + 2 * r * turnDepth, turn: isOnRight ? "right" : "left", turnDepth };
     }
     distance -= turnLength(layout);
   }
-  return { x: mirror(startX), y: startY, turn: null };
+  return { x: mirror(startX), y: startY, turn: null, turnDepth: 0 };
+}
+
+export type LabelPlace = { x: number; y: number; anchor: "start" | "middle" | "end" };
+
+/** Where a town's name goes so that it never sits on the road. */
+export function labelPlace(point: RoadPoint, reach: number, layout: RoadLayout): LabelPlace {
+  const below = point.y + reach + (layout.lanes === WIDE_ROAD.lanes ? 22 : 18);
+  const turnHeight = 2 * layout.turnRadius;
+  // Beside the town only fits in the middle of a turn, clear of the lanes above and below.
+  const clearOfLanes = 24 / turnHeight;
+  if (point.turn === null) return { x: point.x, y: below, anchor: "middle" };
+  if (point.turnDepth > 1 - clearOfLanes) {
+    const laneBelow = point.y + (1 - point.turnDepth) * turnHeight;
+    return { x: point.x, y: Math.max(below, laneBelow + 22), anchor: "middle" };
+  }
+  const inward = point.turn === "right" ? "end" : "start";
+  if (point.turnDepth < clearOfLanes) return { x: point.x, y: below, anchor: inward };
+  const gap = reach + 9;
+  return { x: point.x + (point.turn === "right" ? -gap : gap), y: point.y + 6, anchor: inward };
 }

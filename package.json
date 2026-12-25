@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A personal route from full-stack to AI engineering: six stages, each ending in a build.",
+  "description": "A personal route from full-stack to AI engineering: seven stages, each ending in a build.",
   "scripts": {
     "start": "vite",
     "dev": "vite",

@@ -4,42 +4,6 @@ import { ACADEMY } from "./stages";
 /** Courses left off the route because they cover ground he already has. Each can be added back. */
 export const SKIPPED_COURSES: SkippedCourse[] = [
   {
-    stageId: "api",
-    reason: { en: "You use Claude Code every day.", ar: "أنت تستخدم Claude Code يوميًا." },
-    step: {
-      id: "cc-101",
-      kind: "course",
-      title: { en: "Claude Code 101", ar: "Claude Code 101" },
-      minutes: 90,
-      why: {
-        en: "The full beginner course, if you want to check for gaps.",
-        ar: "دورة المبتدئين كاملة، إن أردت التأكد من عدم وجود ثغرات.",
-      },
-      url: `${ACADEMY}claude-code-101`,
-      totalLessons: 12,
-      take: [],
-      skip: [],
-    },
-  },
-  {
-    stageId: "agents",
-    reason: { en: "You already write your own skills.", ar: "أنت تكتب مهاراتك الخاصة بالفعل." },
-    step: {
-      id: "agent-skills",
-      kind: "course",
-      title: { en: "Introduction to agent skills", ar: "Introduction to agent skills" },
-      minutes: 60,
-      why: {
-        en: "Worth it if you want to share skills across a team.",
-        ar: "مفيدة إن أردت مشاركة المهارات مع فريق كامل.",
-      },
-      url: `${ACADEMY}introduction-to-agent-skills`,
-      totalLessons: 6,
-      take: [],
-      skip: [],
-    },
-  },
-  {
     stageId: "mcp",
     reason: {
       en: "You've built a server, and “Build an MCP server” goes further.",
@@ -63,41 +27,9 @@ export const SKIPPED_COURSES: SkippedCourse[] = [
       skip: [],
     },
   },
-  {
-    stageId: "api",
-    reason: {
-      en: "General habits for working with AI. You need the engineering side.",
-      ar: "عادات عامة للعمل مع الذكاء الاصطناعي، وأنت تحتاج الجانب الهندسي.",
-    },
-    step: {
-      id: "ai-fluency",
-      kind: "course",
-      title: {
-        en: "AI Fluency: Framework and foundations",
-        ar: "AI Fluency: Framework and foundations",
-      },
-      minutes: 240,
-      why: {
-        en: "Good for teaching others how to work with AI.",
-        ar: "جيدة إن أردت تعليم الآخرين كيف يعملون مع الذكاء الاصطناعي.",
-      },
-      url: `${ACADEMY}ai-fluency-framework-foundations`,
-      totalLessons: 14,
-      take: [],
-      skip: [],
-    },
-  },
 ];
 
 export const LATER: LaterItem[] = [
-  {
-    title: { en: "AI capabilities and limitations", ar: "AI capabilities and limitations" },
-    note: {
-      en: "3.5 hours on why models get things wrong. Good when an eval result puzzles you.",
-      ar: "ثلاث ساعات ونصف عن أسباب خطأ النماذج. مفيدة عندما تحيّرك نتيجة تقييم.",
-    },
-    url: `${ACADEMY}ai-capabilities-and-limitations`,
-  },
   {
     title: { en: "AI Fluency for builders", ar: "AI Fluency for builders" },
     note: {
